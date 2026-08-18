@@ -7,10 +7,7 @@ set $left h
 set $down j
 set $up k
 set $right l
-# Your preferred terminal emulator
 set $term foot
-# Your preferred application launcher
-# set $menu wmenu-run
 set $menu "rofi -show drun -show-icons -location 2"
 
 ### Output configuration
@@ -19,12 +16,11 @@ set $menu "rofi -show drun -show-icons -location 2"
 output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 output eDP-1 pos 0 0
 output HDMI-A-1 pos 1920 0
-#
-# Example configuration:
-#
-#   output HDMI-A-1 resolution 1920x1080 position 1920,0
-#
-# You can get the names of your outputs by running: swaymsg -t get_outputs
+#output 'Dell Inc. DELL P2217H RH81R7491YCB' pos 1920 -420 transform 270
+# list of outputs: swaymsg -t get_outputs
+
+### Cursor theme
+seat seat0 xcursor_theme breeze_cursors 22
 
 ### Idle configuration
 exec swayidle -w \
@@ -44,8 +40,6 @@ exec swayidle -w \
         xkb_layout "fr"
         xkb_numlock enabled
     }
-# You can also configure each device individually.
-# Read `man 5 sway-input` for more information about this section.
 
 ### Key bindings
 #
@@ -99,6 +93,7 @@ exec swayidle -w \
 #
 # Workspaces:
 #
+    workspace 1 output eDP-1
     # Switch to workspace
     bindcode $mod+10 workspace number 1
     bindcode $mod+11 workspace number 2
@@ -161,11 +156,21 @@ mode "resize" {
     bindsym $up resize shrink height 10px
     bindsym $right resize grow width 10px
 
+    bindsym Shift+$left resize shrink width 50px
+    bindsym Shift+$down resize grow height 50px
+    bindsym Shift+$up resize shrink height 50px
+    bindsym Shift+$right resize grow width 50px
+
     # Ditto, with arrow keys
     bindsym Left resize shrink width 10px
     bindsym Down resize grow height 10px
     bindsym Up resize shrink height 10px
     bindsym Right resize grow width 10px
+
+    bindsym Shift+Left resize shrink width 50px
+    bindsym Shift+Down resize grow height 50px
+    bindsym Shift+Up resize shrink height 50px
+    bindsym Shift+Right resize grow width 50px
 
     # Return to default mode
     bindsym Return mode "default"
@@ -209,12 +214,17 @@ bar {
 
 ################################
 
-default_border none
+default_border pixel 1
 bindsym $mod+z exec firefox
 bindsym $mod+t exec thunderbird
 
 bindsym $mod+Shift+w exec "bash ~/.config/scripts/wifi.sh"
 bindsym $mod+Shift+b exec "bash ~/.config/scripts/bluetooth.sh"
+
+input * xkb_options compose:caps
+
+# Calculator
+bindsym $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -location 2
 
 ################################
 
