@@ -68,6 +68,7 @@ alias venv='source bin/activate'
 alias ff='fastfetch'
 alias battery='upower -b'
 alias o='xdg-open'
+alias musescore="flatpak run org.musescore.MuseScore"
 
 # C/C++ build
 alias cbuild='cmake --build .'
@@ -105,8 +106,6 @@ function clean-ocaml () {
     done
 }
 
-alias musescore="flatpak run org.musescore.MuseScore"
-
 if [[ -x "$(command -v zoxide)" ]]; then
   eval "$(zoxide init bash)"
 fi
@@ -115,11 +114,15 @@ if [[ -z "${SSH_CONNECTION}" ]]; then
     export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 fi
 
-export HISTCONTROL=ignoreboth:erasedups
-export HISTIGNORE="l *:clear"
-export HISTIGNORE="ll *:clear"
-export HISTIGNORE="ls *:clear"
-export PROMPT_COMMAND='history -a'
+export HISTFILESIZE=
+export HISTSIZE=
+export HISTCONTROL=ignoreboth
+export HISTIGNORE="clear:history:ls:l:ll"
+
+# Shift + Up and Down key to complete from history
+# (use Ctrl+V and press a key to get the code)
+bind '"\e[1;2A": history-search-backward'
+bind '"\e[1;2B": history-search-forward'
 
 # BEGIN opam configuration
 # This is useful if you're using opam as it adds:
