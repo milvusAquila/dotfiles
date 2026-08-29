@@ -68,7 +68,8 @@ alias venv='source bin/activate'
 alias ff='fastfetch'
 alias battery='upower -b'
 alias o='xdg-open'
-alias musescore="flatpak run org.musescore.MuseScore"
+alias mnt='udisksctl mount -b'
+alias umnt='udisksctl unmount -b'
 
 # C/C++ build
 alias cbuild='cmake --build .'
@@ -82,27 +83,18 @@ alias fix-key='sudo rm /var/lib/pacman/sync/* && sudo rm -rf /etc/pacman.d/gnupg
 alias update-arch='sudo pacman -Syu && sudo flatpak update && rustup update && cargo install-update --all && opam update && opam upgrade'
 alias update-mirrors='sudo reflector --verbose --protocol https --score 100 --latest 30 --fastest 5 --sort rate -c FR,DE,CH --save /etc/pacman.d/mirrorlist && sudo pacman -Syyu'
 alias clean-arch='sudo pacman -Sc'
+
 function clean-latex () {
     for file in "$@"
     do
-        rm -f "$1.log"
-        rm -f "$1.aux"
-        rm -f "$1.bbl"
-        rm -f "$1.blg"
-        rm -f "$1.nav"
-        rm -f "$1.out"
-        rm -f "$1.snm"
-        rm -f "$1.toc"
-        rm -f "$1.pytxcode"
-        rm -f "$1.synctex.gz"
+        rm -f "$file".{log,aux,bbl,blg,nav,out,snm,toc,pytxcode,synctex.gz}
     done
 }
+
 function clean-ocaml () {
     for file in "$@"
     do
-        rm -f "$file.cmi"
-        rm -f "$file.cmx"
-        rm -f "$file.o"
+        rm -f "$file".{cmi,cmx,o}
     done
 }
 
@@ -117,7 +109,7 @@ fi
 export HISTFILESIZE=
 export HISTSIZE=
 export HISTCONTROL=ignoreboth
-export HISTIGNORE="clear:history:ls:l:ll"
+export HISTIGNORE="clear:history:ls:l:ll: *"
 
 # Shift + Up and Down key to complete from history
 # (use Ctrl+V and press a key to get the code)
