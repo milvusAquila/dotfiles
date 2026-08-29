@@ -19,8 +19,19 @@ output HDMI-A-1 pos 1920 0
 #output 'Dell Inc. DELL P2217H RH81R7491YCB' pos 1920 -420 transform 270
 # list of outputs: swaymsg -t get_outputs
 
-### Cursor theme
+### Theme
 seat seat0 xcursor_theme breeze_cursors 22
+exec_always {
+    export QT_STYLE_OVERRIDE=adwaita
+    export QT_QPA_PLATFORMTHEME=gtk4
+    export CLUTTER_BACKEND=wayland
+    export SDL_VIDEODRIVER=wayland
+    export QT_QPA_PLATFORM=wayland
+    export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+    export _JAVA_AWT_WM_NONREPARENTING=1
+    export ECORE_EVAS_ENGINE=wayland_egl
+    export ELM_ENGINE=wayland_egl
+}
 
 ### Idle configuration
 exec swayidle -w \
@@ -95,6 +106,7 @@ exec swayidle -w \
 #
     workspace 1 output eDP-1
     # Switch to workspace
+    bindcode $mod+49 workspace number 0
     bindcode $mod+10 workspace number 1
     bindcode $mod+11 workspace number 2
     bindcode $mod+12 workspace number 3
@@ -106,6 +118,7 @@ exec swayidle -w \
     bindcode $mod+18 workspace number 9
     bindcode $mod+19 workspace number 10
     # Move focused container to workspace
+    bindcode $mod+Shift+49 move container to workspace number 0
     bindcode $mod+Shift+10 move container to workspace number 1
     bindcode $mod+Shift+11 move container to workspace number 2
     bindcode $mod+Shift+12 move container to workspace number 3
@@ -116,8 +129,6 @@ exec swayidle -w \
     bindcode $mod+Shift+17 move container to workspace number 8
     bindcode $mod+Shift+18 move container to workspace number 9
     bindcode $mod+Shift+19 move container to workspace number 10
-    # Note: workspaces can have any name you want, not just numbers.
-    # We just use 1-10 as the default.
 #
 # Layout stuff:
 #
@@ -216,15 +227,18 @@ bar {
 
 default_border pixel 1
 bindsym $mod+z exec firefox
+assign [app_id="firefox"] number 0
 bindsym $mod+t exec thunderbird
 
-bindsym $mod+Shift+w exec "bash ~/.config/scripts/wifi.sh"
-bindsym $mod+Shift+b exec "bash ~/.config/scripts/bluetooth.sh"
+bindsym $mod+Shift+w exec "~/.config/scripts/wifi.sh"
+bindsym $mod+Shift+b exec "~/.config/scripts/bluetooth.sh"
 
 input * xkb_options compose:caps
 
-# Calculator
-bindsym $mod+c exec rofi -show calc -modi calc -no-show-match -no-sort -location 2
+# Autorotate
+exec "~/.config/scripts/autorotate.sh"
+bindswitch tablet:on exec 'squeekboard &'
+bindswitch tablet:off exec 'killall squeekboard &'
 
 ################################
 
