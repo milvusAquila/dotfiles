@@ -87,7 +87,7 @@ alias clean-arch='sudo pacman -Sc'
 function clean-latex () {
     for file in "$@"
     do
-        rm -f "$file".{log,aux,bbl,blg,nav,out,snm,toc,pytxcode,synctex.gz}
+        rm -f "$file".{log,aux,bbl,blg,nav,out,snm,toc,pytxcode,synctex.gzi,fdb_latexmk,fls}
     done
 }
 
