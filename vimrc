@@ -1,6 +1,7 @@
 " default config (on ArchLinux) is in /usr/share/vim/vimfiles
 " call feedkeys(":quit\<CR>")
 set encoding=UTF-8
+set spell spelllang=en,fr
 syntax on
 filetype plugin on
 filetype indent on

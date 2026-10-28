@@ -61,7 +61,6 @@ alias l='ls -A'
 alias ll='ls -lAh'
 alias py='python'
 alias df='df -h'
-alias vim='vim -O'
 alias grep='grep --color=always'
 alias rgrep='grep -R . -ne'
 alias venv='source bin/activate'
@@ -85,6 +84,7 @@ alias update-mirrors='sudo reflector --verbose --protocol https --score 100 --la
 alias clean-arch='sudo pacman -Sc'
 
 function clean-latex () {
+    # build command: texfot latexmk -pdf file.tex
     for file in "$@"
     do
         rm -f "$file".{log,aux,bbl,blg,nav,out,snm,toc,pytxcode,synctex.gzi,fdb_latexmk,fls}
