@@ -54,7 +54,7 @@
     },
     "clock": {
         "interval": 1,
-        "format": "{:%H:%M:%S  %d/%m}",
+        "format": "{:%H:%M:%S %d/%m}",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
             "mode"          : "year",
@@ -66,8 +66,7 @@
                 "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
             },
             "iso8601": true
-        },
-        "on-click": "mode"
+        }
     },
     "cpu": {
         "interval": 1,
@@ -80,8 +79,7 @@
     },
     "temperature": {
         "critical-threshold": 80,
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": ["", "", ""],
+        "format": "{temperatureC}°C",
         "tooltip": false
     },
     "backlight": {
@@ -92,13 +90,12 @@
     "battery": {
         "states": {
             // "good": 95,
-            "warning": 30,
-            "critical": 15
+            "warning": 20,
+            "critical": 10
         },
         "format": "{capacity}% {icon}",
         "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
+        "format-charging": "{capacity}% ",
         "format-icons": ["", "", "", "", ""]
     },
     "power-profiles-daemon": {
@@ -114,19 +111,16 @@
     },
     "network": {
         "format-wifi": "",
-        "format-ethernet": "{ipaddr}/{cidr} ",
-        "tooltip-format": "{essid} ({signalStrength}%)",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ipaddr}/{cidr}",
         "format-linked": "{ifname} (No IP) ",
         "format-disabled": "",
         "format-disconnected": ""
     },
     "bluetooth": {
         "format": "",
-        "format-on": "",
-        "format-connected": " {device_alias}",
-        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
-        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
     },
