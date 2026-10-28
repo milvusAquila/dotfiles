@@ -129,6 +129,9 @@ exec swayidle -w \
     bindcode $mod+Shift+17 move container to workspace number 8
     bindcode $mod+Shift+18 move container to workspace number 9
     bindcode $mod+Shift+19 move container to workspace number 10
+    # Move workspace to output
+    bindsym $mod+Alt+right move workspace to output right
+    bindsym $mod+Alt+left move workspace to output left
 #
 # Layout stuff:
 #
@@ -229,6 +232,7 @@ default_border pixel 1
 bindsym $mod+z exec firefox
 assign [app_id="firefox"] number 0
 bindsym $mod+t exec thunderbird
+bindsym $mod+x exec nautilus
 
 bindsym $mod+Shift+w exec "~/.config/scripts/wifi.sh"
 bindsym $mod+Shift+b exec "~/.config/scripts/bluetooth.sh"
