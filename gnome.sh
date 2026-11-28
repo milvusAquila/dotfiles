@@ -32,7 +32,7 @@ gsettings set org.gtk.Settings.FileChooser show-hidden true
 gsettings set org.gnome.desktop.wm.preferences button-layout ':minimize,maximize,close'
 gsettings set org.gnome.shell favorite-apps \
     "['firefox.desktop', 'org.gnome.Nautilus.desktop',
-    'org.gnome.Ptyxis.desktop', 'org.mozilla.Thunderbird.desktop',
+    'org.mozilla.Thunderbird.desktop',
     'org.gnome.Calculator.desktop', 'org.gnome.TextEditor.desktop',
     'org.zealdocs.zeal.desktop', 'anki.desktop',
     'com.github.flxzt.rnote.desktop', 'com.github.flxzt.rnote.desktop',
@@ -54,13 +54,7 @@ gsettings set "$key" calculator "['<Super>c']"
 gsettings set "$key" home "['<Super>e']"
 gsettings set "$key" www "['<Super>z']"
 gsettings set "$key" email "['<Super>t']"
-gsettings set "$key" custom-keybindings "['${custom_key}custom0/', '${custom_key}custom1/', '${custom_key}custom2/', '${custom_key}custom3/', '${custom_key}custom4/']"
-gsettings set "$key".custom-keybinding:"$custom_key"custom0/ name 'Ptyxis'
-gsettings set "$key".custom-keybinding:"$custom_key"custom0/ command 'ptyxis --new-window'
-gsettings set "$key".custom-keybinding:"$custom_key"custom0/ binding '<Super>r'
-gsettings set "$key".custom-keybinding:"$custom_key"custom1/ name 'Ptyxis'
-gsettings set "$key".custom-keybinding:"$custom_key"custom1/ command 'ptyxis --new-window'
-gsettings set "$key".custom-keybinding:"$custom_key"custom1/ binding '<Super>Return'
+gsettings set "$key" custom-keybindings "['${custom_key}custom2/', '${custom_key}custom3/', '${custom_key}custom4/']"
 gsettings set "$key".custom-keybinding:"$custom_key"custom2/ name 'Foot'
 gsettings set "$key".custom-keybinding:"$custom_key"custom2/ command 'foot -m'
 gsettings set "$key".custom-keybinding:"$custom_key"custom2/ binding '<Super>f'
@@ -75,9 +69,3 @@ gsettings set "$key" play "['Insert']"
 gsettings set org.gnome.desktop.interface show-battery-percentage true
 gsettings set org.gnome.desktop.input-sources xkb-options "['compose:caps']"
 #gsettings set org.gtk.gtk4.settings.file-chooser sort-directories-first true
-
-gsettings set org.gnome.Ptyxis use-system-font false
-gsettings set org.gnome.Ptyxis font-name 'Monospace 10'
-gsettings set org.gnome.Ptyxis audible-bell false
-gsettings set org.gnome.Ptyxis.Shortcuts move-previous-tab '<Shift><Control>Tab'
-gsettings set org.gnome.Ptyxis.Shortcuts move-next-tab '<Control>Tab'
