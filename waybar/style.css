@@ -159,19 +159,19 @@ label:focus {
 #network {
     background-color: #2980b9;
 }
-#network.disabled,
-#network.disconnected {
-    background-color: #f53c3c;
-}
 
+#network.disabled,
 #bluetooth.disabled,
 #bluetooth.no-controller,
 #bluetooth.off {
     background-color: #f53c3c;
 }
+#network.disconnected,
 #bluetooth.on {
     background-color: #f0932b;
 }
+#network.wifi,
+#network.ethernet,
 #bluetooth.connected,
 #bluetooth.connected-battery {
     background-color: #2980b9;

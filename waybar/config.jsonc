@@ -110,12 +110,13 @@
         }
     },
     "network": {
-        "format-wifi": "",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "format": "",
+        "format-ethernet": "{ifname}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%  {frequency}GHz)",
         "tooltip-format-ethernet": "{ipaddr}/{cidr}",
-        "format-linked": "{ifname} (No IP) ",
-        "format-disabled": "",
-        "format-disconnected": ""
+        "tooltip-format-linked": "{ifname} (No IP)",
+        "tooltip-format-disabled": "No network available",
+        "tooltip-format-disconnected": "Network off"
     },
     "bluetooth": {
         "format": "",
